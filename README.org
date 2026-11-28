@@ -1,8 +1,8 @@
 #+author: conao3
 #+date: <2018-10-25 Thu>
 
-#+html: <p align="center"><img src="docs/assets/banner.png" alt="files: GitHub header for conao's repository" width="880"></p>
-#+html: <p align="center"><strong>GitHub header for conao's repository</strong></p>
+#+html: <p align="center"><img src="docs/assets/banner.png" alt="files: Header images and other large files used by conao3&#x27;s repositories" width="880"></p>
+#+html: <p align="center"><strong>Header images and other large files used by conao3's repositories</strong></p>
 #+html: <p align="center"><a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/files" alt="License"></a> <a href="https://github.com/conao3/files/stargazers"><img src="https://img.shields.io/github/stars/conao3/files?style=flat" alt="GitHub stars"></a></p>
 #+html: <p align="center"><a href="#description">Description</a> | <a href="#install">Install</a> | <a href="#usage">Usage</a> | <a href="#license">License</a></p>
 #+html: <h1>files</h1>
