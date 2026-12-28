@@ -1,75 +1,52 @@
 #+author: conao3
-#+date: <2018-10-25 Thu>
 
 #+html: <p align="center"><img src="docs/assets/banner.png" alt="files: Header images and other large files used by conao3&#x27;s repositories" width="880"></p>
 #+html: <p align="center"><strong>Header images and other large files used by conao3's repositories</strong></p>
 #+html: <p align="center"><a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/files" alt="License"></a> <a href="https://github.com/conao3/files/stargazers"><img src="https://img.shields.io/github/stars/conao3/files?style=flat" alt="GitHub stars"></a></p>
-#+html: <p align="center"><a href="#description">Description</a> | <a href="#install">Install</a> | <a href="#usage">Usage</a> | <a href="#license">License</a></p>
+#+html: <p align="center"><a href="#usage">Usage</a> | <a href="#building">Building</a> | <a href="#license">License</a></p>
 #+html: <h1>files</h1>
 
-* Table of Contents
-- [[#description][Description]]
-- [[#install][Install]]
-- [[#usage][Usage]]
-- [[#information][Information]]
-  - [[#donation][Donation]]
-  - [[#community][Community]]
-  - [[#contribution][Contribution]]
-  - [[#license][License]]
-  - [[#author][Author]]
-  - [[#contributors][Contributors]]
-
-* Description
-Big binaries for conao's repository.
-
-* Install
-No need to install. Fetch file directory like https://raw.githubusercontent.com/conao3/files/master/blob/headers/png/files.png .
+Keeping large binary assets and generated README banners inside every code repository bloats git history and duplicates rendering scripts. =files= centralizes generated SVG and PNG header banners alongside other large static assets so =conao3= repositories can reference them directly over =raw.githubusercontent.com=.
 
 * Usage
-Just fetch images directory.
-#+begin_src bash
-  git clone https://github.com/conao3/files.git
+
+Embed a hosted header image in a README using its raw GitHub URL:
+
+#+begin_src org
+[[https://raw.githubusercontent.com/conao3/files/master/blob/headers/png/<repo>.png]]
 #+end_src
 
-* Information
-** Donation
-I love OSS and I am dreaming of working on it as *full-time* job.
+Generated assets are organized under =blob/headers/=:
 
-*With your support*, I will be able to spend more time at OSS!
-
-[[https://www.patreon.com/conao3][https://c5.patreon.com/external/logo/become_a_patron_button.png]]
-
-** Community
-All feedback and suggestions are welcome!
-
-You can use github issues, but you can also use [[https://join.slack.com/t/conao3-support/shared_invite/enQtNjUzMDMxODcyMjE1LTA4ZGRmOWYwZWE3NmE5NTkyZjk3M2JhYzU2ZmRkMzdiMDdlYTQ0ODMyM2ExOGY0OTkzMzZiMTNmZjJjY2I5NTM][Slack]]
-if you want a more casual conversation.
-
-** Contribution
-Feel free to send PR!
-
-*** make
-~make~ runs ~make $(DIRS)~ and ~make headers~ that prepare dirs and create headers.
-
-This Makefile require ~ImageMagick~ and ~mustache~.
-
-#+begin_src bash
-  brew install imagemagick
-  gem install mustache
+#+begin_src text
+blob/headers/
+  svg/   # Rendered SVG header banners
+  png/   # Rasterized PNG header banners
 #+end_src
 
-*** make headers
-~make headers~ make header png from svg also created.
+* Building
 
-** License
-#+begin_example
-  Affero General Public License Version 3 (AGPLv3)
-  Copyright (c) Naoya Yamashita - https://conao3.com
-  https://github.com/conao3/files/blob/master/LICENSE
-#+end_example
+The =Makefile= renders Mustache templates from =mustache/= into SVG and PNG banners using Docker images (=conao3/mustache= and =conao3/imagick-roboto=).
 
-** Author
-- Naoya Yamashita ([[https://github.com/conao3][conao3]])
+#+begin_src shell
+git clone https://github.com/conao3/files.git
+cd files
+make headers
+#+end_src
 
-** Contributors
-- Not yet... Now send PR and add your name!!
+Remove generated output files with:
+
+#+begin_src shell
+make clean
+#+end_src
+
+* Structure
+
+- =mustache/=: Source templates for repository header banners
+- =blob/headers/svg/=: Generated vector banners
+- =blob/headers/png/=: Generated PNG banners for direct README embedding
+- =Makefile=: Docker-backed generation and cleanup targets
+
+* License
+
+Licensed under the [[file:LICENSE][Apache-2.0]] License. Copyright (c) conao3.
